@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7f4" />
+    <title>Quản trị trạm sạc | Trạm Sạc Xanh</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="admin-page">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Trạm Sạc Xanh - Trang chủ">
+        <span class="brand-mark" aria-hidden="true">⚡</span>
+        <span>trạm sạc<span class="brand-accent">xanh</span></span>
+      </a>
+      <nav class="top-nav" aria-label="Điều hướng chính">
+        <a class="nav-link" href="index.html">Trang người dùng</a>
+        <a class="nav-link active" href="admin.html">Quản trị</a>
+      </nav>
+      <a id="adminLogout" class="update-link" href="index.html">Đăng xuất</a>
+    </header>
+
+    <main>
+      <section class="admin-heading">
+        <div class="section-kicker">KHU VỰC QUẢN LÝ</div>
+        <h1>Quản lý tình trạng ô sạc</h1>
+        <p>Theo dõi trạng thái từng ô được Guest cập nhật sau khi chọn ô sạc. Thông tin hiển thị đồng bộ trên cùng trình duyệt.</p>
+      </section>
+      <div class="admin-notice"><strong>Lưu ý:</strong> Thông báo đặt lịch giữa các thiết bị cần Guest và Admin dùng chung backend/API trên cùng domain; nếu mở Admin ở website hoặc domain khác, thông báo sẽ tự đồng bộ. Trạng thái ô sạc hiện vẫn được lưu trong trình duyệt,  đồng bộ giữa các thiết bị.</div>
+      <aside id="adminToast" class="admin-toast" role="status" aria-live="polite" hidden>
+        <span class="admin-toast-icon" aria-hidden="true">◷</span>
+        <span id="adminToastMessage" class="admin-toast-message"></span>
+        <button id="adminToastJump" type="button">Xem ô</button>
+      </aside>
+      <section class="admin-notifications" aria-labelledby="notificationsTitle">
+        <div class="admin-notifications-heading">
+          <div><div class="section-kicker">CẬP NHẬT TỪ NGƯỜI DÙNG</div><h2 id="notificationsTitle">Thông báo đặt lịch và đăng ký chỗ</h2></div>
+          <button id="clearNotifications" class="admin-reset" type="button">Xóa thông báo</button>
+        </div>
+        <div id="adminNotifications" class="admin-notification-list" aria-live="polite"></div>
+      </section>
+      <section class="admin-overview" aria-label="Tổng quan tình trạng trạm sạc">
+        <div class="admin-overview-heading">
+          <div><div class="section-kicker">TỔNG QUAN HỆ THỐNG</div><h2>Tình trạng các ô sạc</h2></div>
+          <span class="admin-live-label"><i></i> Dữ liệu mới nhất trên trình duyệt này</span>
+        </div>
+        <div class="admin-overview-stats">
+          <div class="admin-overview-stat"><span>Tổng số trạm</span><strong id="overviewStations">0</strong></div>
+          <div class="admin-overview-stat"><span>Tổng số ô sạc</span><strong id="overviewSlots">0</strong></div>
+          <div class="admin-overview-stat free-stat"><span>Ô còn trống</span><strong id="overviewFree">0</strong></div>
+          <div class="admin-overview-stat charging-stat"><span>Đang sạc</span><strong id="overviewCharging">0</strong></div>
+          <div class="admin-overview-stat occupied-stat"><span>Có xe / đã đầy</span><strong id="overviewOccupied">0</strong></div>
+          <div class="admin-overview-stat booked-stat"><span>Đã đặt lịch</span><strong id="overviewBooked">0</strong></div>
+        </div>
+      </section>
+            <div class="admin-toolbar">
+         <span id="adminSummary" aria-live="polite"></span>
+         <label class="admin-station-filter">Chọn trạm
+           <select id="adminStationFilter" aria-label="Lọc theo trạm">
+             <option value="all">Tất cả trạm</option>
+           </select>
+         </label>
+         <span class="admin-readonly-note">Chế độ chỉ theo dõi · trạng thái được cập nhật từ trang Guest</span>
+       </div>
+      <section id="adminStationList" class="admin-station-list" aria-label="Danh sách trạm sạc"></section>
+    </main>
+    <footer><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">⚡</span><span>trạm sạc<span class="brand-accent">xanh</span></span></a><span>Chia sẻ thông tin, lan tỏa hành trình xanh.</span></footer>
+    <script src="stations-data.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

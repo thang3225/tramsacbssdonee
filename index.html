@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7f4" />
+    <title>Trạm Sạc Xanh | Tìm chỗ sạc gần bạn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Trạm Sạc Xanh - Trang chủ">
+        <span class="brand-mark" aria-hidden="true">⚡</span>
+        <span>trạm sạc<span class="brand-accent">xanh</span></span>
+      </a>
+      <nav id="stationsNavigation" class="top-nav" aria-label="Điều hướng chính">
+        <a class="nav-link active" href="#">Chọn trạm</a>
+        <a class="nav-link" href="admin.html" target="_blank" rel="noopener">Quản trị</a>
+      </nav>
+      <a id="updateLink" class="update-link" href="#"><span aria-hidden="true">⌖</span> Chọn trạm</a>
+    </header>
+
+    <main>
+      <section class="hero" id="homeHero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> DỮ LIỆU MINH HỌA · CÓ THỂ CẬP NHẬT</div>
+          <h1>Tìm chỗ sạc.<br /><span>Sẵn sàng lên đường.</span></h1>
+          <p class="hero-description">Xem nhanh trạm sạc xe máy và ô tô điện còn chỗ hay đã đầy — để chuyến đi của bạn luôn thuận tiện.</p>
+          <div class="hero-meta">
+            <span class="meta-icon" aria-hidden="true">⌖</span>
+            <span>Đang xem các trạm tại <strong>Đà Nẵng</strong></span>
+            <span class="meta-divider"></span>
+            <span id="currentTime">Đang cập nhật...</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-sun"></div>
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-bolt">ϟ</div>
+          <div class="art-caption"><span class="live-dot"></span> SƠ ĐỒ Ô SẠC MINH HỌA</div>
+          <div class="art-leaf leaf-one">⌁</div>
+          <div class="art-leaf leaf-two">⌁</div>
+        </div>
+      </section>
+
+      <section id="rolePanel" class="role-panel" aria-labelledby="roleTitle" hidden>
+        <div class="section-kicker">TRẠM SẠC XANH</div>
+        <h1 id="roleTitle">Bạn muốn tiếp tục với vai trò nào?</h1>
+        <p>Chọn khu vực phù hợp để bắt đầu.</p>
+        <div class="role-options">
+          <button id="chooseUser" class="role-option" type="button"><span aria-hidden="true">⌖</span><strong>User / Guest</strong><small>Xem trạm sạc và tình trạng ô</small></button>
+          <button id="chooseAdmin" class="role-option" type="button"><span aria-hidden="true">⚙</span><strong>Admin</strong><small>Đăng nhập để quản lý trạm</small></button>
+        </div>
+      </section>
+
+      <section id="adminLoginPanel" class="access-panel login-panel" aria-labelledby="adminLoginTitle" hidden>
+        <div class="access-copy">
+          <div class="section-kicker">KHU VỰC QUẢN LÝ</div>
+          <h2 id="adminLoginTitle">Đăng nhập Admin</h2>
+          <p>Nhập tài khoản quản trị để mở trang quản lý trạm sạc.</p>
+        </div>
+        <form id="adminLoginForm" class="welcome-form">
+          <label for="adminUsername">Tên đăng nhập</label>
+          <input id="adminUsername" name="username" autocomplete="username" required />
+          <label for="adminPassword">Mật khẩu</label>
+          <input id="adminPassword" name="password" type="password" autocomplete="current-password" required />
+          <p id="loginError" class="login-error" role="alert" hidden>Tên đăng nhập hoặc mật khẩu không đúng.</p>
+          <button type="submit">Đăng nhập <span aria-hidden="true">→</span></button>
+          <button id="backToRoles" class="secondary-button" type="button">← Quay lại chọn vai trò</button>
+        </form>
+      </section>
+
+      <section id="surveyPanel" class="access-panel welcome-panel" aria-labelledby="accessTitle">
+        <div class="access-copy">
+          <div class="section-kicker">BẮT ĐẦU HÀNH TRÌNH</div>
+          <h2 id="accessTitle">Tìm trạm sạc phù hợp với bạn</h2>
+          <p>Chọn một trạm trong hệ thống và loại xe để xem địa chỉ cùng tình trạng ô sạc của trạm đó.</p>
+          <div class="welcome-points"><span>✓ Chỉ xem thông tin trạm bạn chọn</span><span>✓ Trạng thái được đồng bộ với trang quản trị</span></div>
+        </div>
+        <form id="welcomeForm" class="welcome-form">
+          <label for="preferredStation">Chọn trạm sạc</label>
+          <select id="preferredStation" required>
+            <option value="" disabled selected>Chọn trạm trong hệ thống</option>
+          </select>
+          <label for="preferredVehicle">Loại xe</label>
+          <select id="preferredVehicle" name="vehicle" required>
+            <option value="motorcycle">Xe máy điện</option>
+            <option value="car">Ô tô điện</option>
+          </select>
+          <button type="submit">Xem thông tin trạm <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+
+      <section class="dashboard" id="stations" hidden>
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">THÔNG TIN TRẠM SẠC</div>
+            <h2>Trạm sạc bạn đã chọn</h2>
+            <p class="section-description">Địa chỉ và tình trạng các ô sạc cho loại xe bạn đã chọn.</p>
+          </div>
+          <div class="summary-pill"><span class="summary-icon">⌖</span><span><strong id="stationCount">0</strong> trạm đang hiển thị</span></div>
+        </div>
+
+        <section class="charging-checkout" aria-labelledby="checkoutTitle" hidden>
+          <div class="checkout-copy">
+            <div class="section-kicker">ƯỚC TÍNH CHI PHÍ</div>
+            <h3 id="checkoutTitle">Tính chi phí sạc</h3>
+            <p>Chọn xe, thời lượng sạc và phương thức thanh toán để xem tổng tiền tham khảo.</p>
+          </div>
+          <form id="chargingForm" class="charging-form">
+            <label for="chargeVehicle">Loại xe
+              <select id="chargeVehicle">
+                <option value="motorcycle">Xe máy điện · 5.000₫/giờ</option>
+                <option value="car">Ô tô điện · 30.000₫/giờ</option>
+              </select>
+            </label>
+            <label for="chargeDuration">Thời gian sạc (giờ)
+              <input id="chargeDuration" type="number" min="0.5" max="24" step="0.5" value="2" required />
+            </label>
+            <label for="paymentMethod">Phương thức thanh toán
+              <select id="paymentMethod">
+                <option value="cash">Tiền mặt tại trạm</option>
+                <option value="bank">Chuyển khoản / QR</option>
+                <option value="wallet">Ví điện tử</option>
+              </select>
+            </label>
+          </form>
+          <div class="checkout-total" aria-live="polite">
+            <span>Tổng chi phí ước tính</span>
+            <strong id="chargingTotal">10.000₫</strong>
+            <small id="chargingSummary">Xe máy điện · 2 giờ · Tiền mặt tại trạm</small>
+          </div>
+          <p class="checkout-note">Giá minh họa được tính theo giờ và làm tròn đến 500₫. Đây chỉ là ước tính; trang không thu tiền hoặc thực hiện giao dịch.</p>
+        </section>
+
+        <section class="revenue-estimator" aria-labelledby="revenueTitle" hidden>
+          <div class="revenue-copy">
+            <div class="section-kicker">ƯỚC TÍNH THAM KHẢO</div>
+            <h3 id="revenueTitle">Doanh thu sạc tối đa</h3>
+            <p>Đơn giá minh họa: xe máy 5.000₫/giờ sạc, ô tô 30.000₫/giờ sạc. Ước tính gộp giả định mỗi ô phục vụ một lượt/giờ và hoạt động liên tục 24 giờ; chưa tính chi phí hoặc doanh thu đổi pin.</p>
+          </div>
+          <div class="revenue-rates" aria-label="Giá sạc minh họa">
+            <div><span>Xe máy điện · mỗi giờ sạc</span><strong>5.000₫</strong></div>
+            <div><span>Ô tô điện · mỗi giờ sạc</span><strong>30.000₫</strong></div>
+          </div>
+          <div class="revenue-results" aria-live="polite">
+            <div><span>Xe máy · tối đa / giờ</span><strong id="motorcycleHourlyRevenue">320.000₫</strong></div>
+            <div><span>Ô tô · tối đa / giờ</span><strong id="carHourlyRevenue">780.000₫</strong></div>
+            <div><span>Xe máy · tối đa / ngày</span><strong id="motorcycleDailyRevenue">7.680.000₫</strong></div>
+            <div><span>Ô tô · tối đa / ngày</span><strong id="carDailyRevenue">18.720.000₫</strong></div>
+          </div>
+        </section>
+
+        <section class="station-stats" aria-label="Thống kê các trạm đang lọc">
+          <div class="stat-card"><span>Trạm phù hợp</span><strong id="statStations">0</strong></div>
+          <div class="stat-card"><span>Ô đang trống</span><strong id="statFree">0</strong></div>
+          <div class="stat-card"><span>Ô đang sạc</span><strong id="statCharging">0</strong></div>
+          <div class="stat-card"><span>Ô đã đầy / có xe</span><strong id="statOccupied">0</strong></div>
+        </section>
+
+        <div class="toolbar" hidden>
+          <div class="vehicle-tabs" role="group" aria-label="Lọc theo phương tiện">
+            <button class="vehicle-tab active" type="button" data-vehicle="all" aria-pressed="true"><span>▦</span> Tất cả</button>
+            <button class="vehicle-tab" type="button" data-vehicle="motorcycle" aria-pressed="false"><span>♧</span> Xe máy điện</button>
+            <button class="vehicle-tab" type="button" data-vehicle="car" aria-pressed="false"><span>▰</span> Ô tô điện</button>
+          </div>
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Tìm tên trạm, khu vực..." aria-label="Tìm tên trạm hoặc khu vực" /></label>
+        </div>
+        <div class="station-options" hidden>
+          <label class="available-filter"><input id="availableOnly" type="checkbox" /> Chỉ hiện trạm còn chỗ</label>
+          <label class="sort-control" for="sortStations">Sắp xếp
+            <select id="sortStations">
+              <option value="distance">Gần nhất</option>
+              <option value="available">Nhiều chỗ trống</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="status-legend" aria-label="Chú giải tình trạng">
+          <span><i class="status-dot available-dot"></i> Ô trống</span>
+          <span><i class="status-dot charging-dot"></i> Đang sạc</span>
+          <span><i class="status-dot full-dot"></i> Có xe / ô đã đầy</span>
+          <span class="legend-note">Chọn ô còn trống để chuyển đến phần đặt lịch.</span>
+        </div>
+
+        <div class="station-grid" id="stationGrid" aria-live="polite"></div>
+        <section id="bookingPanel" class="booking-panel" aria-labelledby="bookingTitle" hidden>
+          <div class="section-kicker">ĐẶT LỊCH SẠC</div>
+          <h3 id="bookingTitle">Chọn thời gian đến trạm</h3>
+          <p id="bookingSlotDetails"></p>
+          <label class="slot-booking-label" for="bookingDateTime">Ngày và giờ</label>
+          <input id="bookingDateTime" type="datetime-local" required />
+          <div class="booking-panel-actions">
+            <button id="cancelBooking" class="payment-cancel" type="button">Quay lại chọn ô</button>
+            <button id="confirmBooking" class="payment-confirm" type="button">Xác nhận đặt lịch</button>
+          </div>
+        </section>
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon">⌕</div>
+          <h3>Chưa tìm thấy trạm phù hợp</h3>
+          <p>Thử đổi loại phương tiện, từ khóa hoặc tắt bộ lọc “Chỉ hiện trạm còn chỗ” nhé.</p>
+        </div>
+        <p class="community-note"><span aria-hidden="true">✳</span> Vui lòng xác nhận tình trạng thực tế với trạm trước khi khởi hành.</p>
+      </section>
+
+      <section class="how-section" id="how-it-works" hidden>
+        <div class="how-icon" aria-hidden="true">↗</div>
+        <div><h3>Thông tin tham khảo cho hành trình của bạn</h3><p>Trạng thái ô sạc minh họa có thể được cập nhật từ trang người dùng hoặc trang quản trị trên trình duyệt này.</p></div>
+        <a href="#stations">Xem các trạm <span aria-hidden="true">→</span></a>
+      </section>
+    </main>
+
+    <footer id="siteFooter"><a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">⚡</span><span>trạm sạc<span class="brand-accent">xanh</span></span></a><span>Chia sẻ thông tin, lan tỏa hành trình xanh.</span><a class="admin-footer-link" href="admin.html" target="_blank" rel="noopener">Trang quản trị</a></footer>
+    <script src="stations-data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
