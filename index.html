@@ -17,9 +17,8 @@
         <span>trạm sạc<span class="brand-accent">xanh</span></span>
       </a>
       <nav id="stationsNavigation" class="top-nav" aria-label="Điều hướng chính">
-        <a href="/admin.html" class="nav-link" style="display: none;">Quản trị</a>
         <a class="nav-link active" href="#">Chọn trạm</a>
-        <a class="nav-link" href="admin.html" target="_blank" rel="noopener">Quản trị</a>
+        <a class="nav-link" href="admin.html" target="_blank" rel="noopener" style="display: none;">Quản trị</a>
       </nav>
       <a id="updateLink" class="update-link" href="#"><span aria-hidden="true">⌖</span> Chọn trạm</a>
     </header>
@@ -54,11 +53,11 @@
         <p>Chọn khu vực phù hợp để bắt đầu.</p>
         <div class="role-options">
           <button id="chooseUser" class="role-option" type="button"><span aria-hidden="true">⌖</span><strong>User / Guest</strong><small>Xem trạm sạc và tình trạng ô</small></button>
-          <button id="chooseAdmin" class="role-option" type="button"><span aria-hidden="true">⚙</span><strong>Admin</strong><small>Đăng nhập để quản lý trạm</small></button>
+          <button id="chooseAdmin" class="role-option" type="button" style="display: none;" hidden><span aria-hidden="true">⚙</span><strong>Admin</strong><small>Đăng nhập để quản lý trạm</small></button>
         </div>
       </section>
 
-      <section id="adminLoginPanel" class="access-panel login-panel" aria-labelledby="adminLoginTitle" hidden>
+      <section id="adminLoginPanel" class="access-panel login-panel" aria-labelledby="adminLoginTitle" hidden style="display: none;">
         <div class="access-copy">
           <div class="section-kicker">KHU VỰC QUẢN LÝ</div>
           <h2 id="adminLoginTitle">Đăng nhập Admin</h2>
@@ -215,7 +214,7 @@
       </section>
     </main>
 
-    <footer id="siteFooter"><a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">⚡</span><span>trạm sạc<span class="brand-accent">xanh</span></span></a><span>Chia sẻ thông tin, lan tỏa hành trình xanh.</span><a class="admin-footer-link" href="admin.html" target="_blank" rel="noopener">Trang quản trị</a></footer>
+    <footer id="siteFooter"><a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">⚡</span><span>trạm sạc<span class="brand-accent">xanh</span></span></a><span>Chia sẻ thông tin, lan tỏa hành trình xanh.</span><a class="admin-footer-link" href="admin.html" target="_blank" rel="noopener" style="display: none;">Trang quản trị</a></footer>
     <script src="stations-data.js"></script>
     <script src="script.js"></script>
   </body>
